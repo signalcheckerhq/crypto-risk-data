@@ -1,6 +1,6 @@
 {
   "name": "crypto-risk-data",
-  "title": "Crypto risk data: leverage survival and leaderboard luck",
+  "title": "Crypto risk data: leverage survival, October vs November 2026, and leaderboard luck",
   "homepage": "https://signalcheckerhq.org/data/",
   "licenses": [
     {
@@ -97,6 +97,43 @@
           },
           {
             "name": "nov_rank",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "leverage-oct-vs-nov-2026",
+      "path": "data/leverage-oct-vs-nov-2026.csv",
+      "title": "October vs November 2026: leverage liquidated within 24 hours, 12 coins",
+      "description": "Share of hourly entries liquidated within 24 hours, 2x-100x, long and short, isolated margin with 0.5% maintenance margin, Coinbase 1-hour candles.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "coin",
+            "type": "string"
+          },
+          {
+            "name": "month",
+            "type": "string"
+          },
+          {
+            "name": "side",
+            "type": "string"
+          },
+          {
+            "name": "leverage",
+            "type": "integer"
+          },
+          {
+            "name": "pct_entries_liquidated_within_24h",
+            "type": "number"
+          },
+          {
+            "name": "hourly_entries",
             "type": "integer"
           }
         ]
