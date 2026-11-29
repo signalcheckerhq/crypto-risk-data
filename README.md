@@ -10,6 +10,7 @@ with credit.
 |---|---|---|
 | [`data/leverage-survival-by-coin-2026-11.csv`](data/leverage-survival-by-coin-2026-11.csv) | 288 | For 8 coins, how often each leverage from 2x to 100x would have been liquidated by normal price swings |
 | [`data/random-traders-oct-nov-2026.csv`](data/random-traders-oct-nov-2026.csv) | 500 | 500 coin-flip traders over two months: how much of a leaderboard is luck |
+| [`data/leverage-oct-vs-nov-2026.csv`](data/leverage-oct-vs-nov-2026.csv) | 384 | 12 coins, October vs November 2026: share of hourly entries liquidated within 24 hours, 2x–100x, long and short |
 
 ## 1. Which leverage survived (`leverage-survival-by-coin-2026-11.csv`)
 
@@ -45,6 +46,31 @@ long or short by coin flip, 3x leverage, 0.05% fee per side. Returns compound tr
 
 What it shows: the October #1 made **+25.0%**, then finished November at **−48.2%** (rank 423 of 500).
 Only 24 of 500 were in profit after fees in October. A leaderboard of random traders still has a "best trader".
+
+## 3. October vs November 2026 (`leverage-oct-vs-nov-2026.csv`)
+
+The data behind the report [November 2026: How Much Leverage Survived the Crypto Sell-off](https://signalcheckerhq.org/research/november-2026-leverage/)
+(also in [Spanish](https://signalcheckerhq.org/es/research/november-2026-leverage/) and [Russian](https://signalcheckerhq.org/ru/research/november-2026-leverage/)).
+
+Coins: BTC, ETH, SOL, XRP, DOGE, ADA, AVAX, LINK, LTC, DOT, SUI, XLM. One entry at the close of every hour,
+October 1–31 (744 entries per coin) and November 1 – November 28, 11:00 UTC (660 entries, so each has a full day after it).
+A position counts as liquidated if its liquidation price (isolated margin, 0.5% maintenance margin) was hit by the low (long)
+or high (short) of any of the next 24 hourly candles. Fees and funding are not included.
+
+| Column | Meaning |
+|---|---|
+| `coin` | Coin symbol (priced in USD on Coinbase) |
+| `month` | `2026-10` or `2026-11` (month of the entries) |
+| `side` | `long` or `short` |
+| `leverage` | 2, 3, 5, 10, 20, 25, 50 or 100 |
+| `pct_entries_liquidated_within_24h` | Share of entries liquidated within 24 hours, in percent |
+| `hourly_entries` | Number of entries tested |
+
+Example: BTC long at 20x was liquidated within 24 hours after 2.4% of October entries and 19.7% of November entries.
+
+Rebuild: `python3 scripts/nov2026_fetch.py` (downloads Coinbase candles into the current folder), then
+`python3 scripts/nov2026_analyze.py` (writes `results.json`). `scripts/nov2026_verify.py` is an independent numpy re-check
+of the headline numbers.
 
 ## Rebuild the files
 
