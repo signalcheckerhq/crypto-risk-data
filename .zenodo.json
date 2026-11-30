@@ -1,0 +1,13 @@
+{
+  "upload_type": "dataset",
+  "title": "Crypto risk data: leverage survival, October vs November 2026, and leaderboard luck",
+  "description": "<p>Free CSV datasets computed from public Coinbase 1-hour prices by SignalCheckerHQ, for checking crypto trading claims with numbers.</p><ul><li><b>leverage-oct-vs-nov-2026.csv</b>: 12 coins, October vs November 2026. Every hourly entry, long and short, 2x to 100x: share liquidated within 24 hours (isolated margin, 0.5% maintenance margin, no fees or funding).</li><li><b>leverage-survival-by-coin-2026-11.csv</b>: 8 coins, the last 1,000 hourly entries to Nov 25, 2026, held 24 or 168 hours: share liquidated at each leverage.</li><li><b>random-traders-oct-nov-2026.csv</b>: 500 simulated no-skill traders on BTC-USD, showing how much of a leaderboard is luck.</li></ul><p>Scripts to rebuild every file are included (MIT). Method and charts: https://signalcheckerhq.org/research/november-2026-leverage/ . Past price moves only; not a forecast and not financial advice.</p>",
+  "creators": [{"name": "SignalCheckerHQ"}],
+  "license": "cc-by-4.0",
+  "keywords": ["cryptocurrency", "bitcoin", "leverage", "liquidation", "trading", "open data", "risk"],
+  "related_identifiers": [
+    {"identifier": "https://signalcheckerhq.org/research/november-2026-leverage/", "relation": "isDocumentedBy", "resource_type": "publication-report"},
+    {"identifier": "https://signalcheckerhq.org/data/", "relation": "isSupplementTo"}
+  ],
+  "language": "eng"
+}
