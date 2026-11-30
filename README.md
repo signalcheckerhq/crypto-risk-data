@@ -98,6 +98,10 @@ Past prices, not forecasts. Nothing here is financial advice.
 Made by [SignalCheckerHQ](https://signalcheckerhq.org/data/). The same leverage check for any coin, live:
 [leverage survival check](https://signalcheckerhq.org/leverage-survival-calculator/).
 
+## Notebook
+
+[`notebooks/leverage-november-2026.ipynb`](notebooks/leverage-november-2026.ipynb): reads the CSVs and shows the main results with charts (Bitcoin longs October vs November, 20x longs on 12 coins, longs vs shorts, leaderboard luck).
+
 ## How to cite
 
 SignalCheckerHQ (2026). *Crypto risk data*, version 2026.11 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.24693183
