@@ -1,5 +1,7 @@
 # Crypto risk data (free CSV, CC BY 4.0)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24693182.svg)](https://doi.org/10.5281/zenodo.24693182)
+
 Also on [Hugging Face](https://huggingface.co/datasets/SignalCheckerHQ/crypto-risk-data) and [Kaggle](https://www.kaggle.com/datasets/signalcheckerhq/crypto-leverage-survival-and-leaderboard-luck).
 
 Two small datasets computed from public **Coinbase 1-hour prices**, made for people who want to check
@@ -95,3 +97,9 @@ Past prices, not forecasts. Nothing here is financial advice.
 
 Made by [SignalCheckerHQ](https://signalcheckerhq.org/data/). The same leverage check for any coin, live:
 [leverage survival check](https://signalcheckerhq.org/leverage-survival-calculator/).
+
+## How to cite
+
+SignalCheckerHQ (2026). *Crypto risk data*, version 2026.11 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.24693183
+
+To always point to the latest version, use https://doi.org/10.5281/zenodo.24693182.

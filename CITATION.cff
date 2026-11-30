@@ -8,6 +8,7 @@ authors:
 date-released: 2026-11-30
 version: "2026.11"
 license: CC-BY-4.0
+doi: "10.5281/zenodo.24693182"
 url: "https://signalcheckerhq.org/data/"
 repository-code: "https://github.com/signalcheckerhq/crypto-risk-data"
 keywords: [crypto, leverage, liquidation, bitcoin, trading, open data]
