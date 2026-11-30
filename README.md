@@ -87,6 +87,17 @@ so a rerun can differ slightly from the published files: in a check on Nov 26, 2
 identical, November returns differed by at most 0.17 percentage points, and `share_liquidated` by at most
 0.025. The headline results above were unchanged.
 
+### Monthly study script
+
+`scripts/month_study.py` runs the same method for any month against the month before:
+
+```bash
+python3 scripts/month_study.py 2026-12            # December vs November (fetches Coinbase candles)
+python3 scripts/month_study.py 2026-11 --cutoff 2026-11-29T12   # rebuilds the November study
+```
+
+It writes `leverage-<prev>-vs-<month>.csv` (same columns as `data/leverage-oct-vs-nov-2026.csv`) and `results-<month>.json`. A rebuild of November on Nov 30, 2026 gave the same headline numbers (BTC 20x long 2.4% → 19.7%); single cells differed by at most 1.0 point because Coinbase revises some old candles.
+
 ## License and credit
 
 - Data (`data/`): [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
