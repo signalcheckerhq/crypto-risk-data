@@ -74,6 +74,10 @@ Rebuild: `python3 scripts/nov2026_fetch.py` (downloads Coinbase candles into the
 `python3 scripts/nov2026_analyze.py` (writes `results.json`). `scripts/nov2026_verify.py` is an independent numpy re-check
 of the headline numbers.
 
+## Related: Bitcoin's December 2026 crash
+
+[Bitcoin's December 2026 Crash in Numbers](https://signalcheckerhq.org/research/bitcoin-crash-december-2026/) (also in [Spanish](https://signalcheckerhq.org/es/research/bitcoin-crash-december-2026/) and [Russian](https://signalcheckerhq.org/ru/research/bitcoin-crash-december-2026/)) uses the same liquidation method on 11 years of Coinbase prices. Its data: [data.csv](https://signalcheckerhq.org/research/bitcoin-crash-december-2026/data.csv) (CC BY 4.0). Which leverage survived the latest drop on 12 coins, updated twice a day: [Crash Check](https://signalcheckerhq.org/crash-check/).
+
 ## Rebuild the files
 
 ```bash
