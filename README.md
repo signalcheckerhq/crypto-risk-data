@@ -4,7 +4,7 @@
 
 Also on [Hugging Face](https://huggingface.co/datasets/SignalCheckerHQ/crypto-risk-data) and [Kaggle](https://www.kaggle.com/datasets/signalcheckerhq/crypto-leverage-survival-and-leaderboard-luck).
 
-Three small datasets computed from public **Coinbase 1-hour prices**, made for people who want to check
+Small datasets computed from public **Coinbase prices** (mostly 1-hour candles), made for people who want to check
 trading claims with numbers instead of screenshots. All files are plain CSV, free to use, share and adapt
 with credit.
 
@@ -13,6 +13,8 @@ with credit.
 | [`data/leverage-survival-by-coin-2026-11.csv`](data/leverage-survival-by-coin-2026-11.csv) | 288 | For 8 coins, how often each leverage from 2x to 100x would have been liquidated by normal price swings |
 | [`data/random-traders-oct-nov-2026.csv`](data/random-traders-oct-nov-2026.csv) | 500 | 500 coin-flip traders over two months: how much of a leaderboard is luck |
 | [`data/leverage-oct-vs-nov-2026.csv`](data/leverage-oct-vs-nov-2026.csv) | 384 | 12 coins, October vs November 2026: share of hourly entries liquidated within 24 hours, 2x–100x, long and short |
+| [`data/altcoins-crash-december-2026.csv`](data/altcoins-crash-december-2026.csv) | 24 | 12 coins in the December 2026 crash: fall, recovery, and 2x–50x longs liquidated within 7 days (the year before vs Dec 1–11) |
+| [`data/bitcoin-crash-december-2026.csv`](data/bitcoin-crash-december-2026.csv) | 650 | Bitcoin's December 2026 crash: drawdowns, two-day falls since 2015 and leverage liquidated (long format) |
 
 ## 1. Which leverage survived (`leverage-survival-by-coin-2026-11.csv`)
 
@@ -73,6 +75,24 @@ Example: BTC long at 20x was liquidated within 24 hours after 2.4% of October en
 Rebuild: `python3 scripts/nov2026_fetch.py` (downloads Coinbase candles into the current folder), then
 `python3 scripts/nov2026_analyze.py` (writes `results.json`). `scripts/nov2026_verify.py` is an independent numpy re-check
 of the headline numbers.
+
+## 4. Altcoins in the December 2026 crash (`altcoins-crash-december-2026.csv`)
+
+The data behind [Altcoins in the December 2026 Crash](https://signalcheckerhq.org/research/altcoins-crash-december-2026/)
+(also in [Spanish](https://signalcheckerhq.org/es/research/altcoins-crash-december-2026/) and [Russian](https://signalcheckerhq.org/ru/research/altcoins-crash-december-2026/)).
+
+12 coins (BTC, ETH, SOL, XRP, DOGE, ADA, AVAX, LINK, LTC, DOT, SUI, XLM), Coinbase USD hourly candles. Two rows per coin:
+`window` = the 12 months before December (entries 2025-12-01 to 2026-11-23, so every 7-day hold ends before December) or the entries of Dec 1–11, 2026.
+A long opened at an hour's close counts as liquidated if its liquidation price (isolated margin, 0.5% maintenance on entry value) was hit by a low in the next 7 days (168 hours). Fees and funding are not included.
+
+Main columns: `fall_to_low_pct` (Nov 30 close to the December low), `last_vs_nov30_pct`, `bounce_from_low_pct`, `lowest_since_coinbase_daily`,
+`liq_2x_pct` … `liq_50x_pct` (share of entries liquidated within 7 days, in percent), `max_leverage_no_liquidation` (highest whole leverage with no liquidated entry in that window), and `kraken_*` cross-check columns.
+
+Example: Bitcoin fell 31.5% to its Dec 5 low, the most of the 12 coins; 10x longs on Bitcoin were liquidated within 7 days after 11.3% of the entries in the year before and 54.4% of the entries opened Dec 1–11.
+
+## 5. Bitcoin's December 2026 crash (`bitcoin-crash-december-2026.csv`)
+
+The tables behind [Bitcoin's December 2026 Crash in Numbers](https://signalcheckerhq.org/research/bitcoin-crash-december-2026/), in long format (`table`, `key`, `side`, `leverage`, `value`, `note`).
 
 ## Related: Bitcoin's December 2026 crash
 
