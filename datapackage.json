@@ -138,6 +138,144 @@
           }
         ]
       }
+    },
+    {
+      "name": "altcoins-crash-december-2026",
+      "path": "data/altcoins-crash-december-2026.csv",
+      "title": "Altcoins in the December 2026 crash: fall, recovery and leverage liquidated within 7 days, 12 coins",
+      "description": "12 coins (Coinbase USD, hourly). Fall from the Nov 30 close to the December low, bounce, and the share of hourly long entries liquidated within 7 days (isolated margin, 0.5% maintenance) for 2x-50x: two rows per coin, the 12 months before December and entries Dec 1-11. Kraken cross-check columns included. Report: https://signalcheckerhq.org/research/altcoins-crash-december-2026/",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "coin",
+            "type": "string"
+          },
+          {
+            "name": "nov30_close_usd",
+            "type": "number"
+          },
+          {
+            "name": "december_low_usd",
+            "type": "number"
+          },
+          {
+            "name": "december_low_utc",
+            "type": "string"
+          },
+          {
+            "name": "fall_to_low_pct",
+            "type": "number"
+          },
+          {
+            "name": "two_day_dec2_to_dec4_pct",
+            "type": "number"
+          },
+          {
+            "name": "last_usd",
+            "type": "number"
+          },
+          {
+            "name": "last_vs_nov30_pct",
+            "type": "number"
+          },
+          {
+            "name": "bounce_from_low_pct",
+            "type": "number"
+          },
+          {
+            "name": "lowest_since_coinbase_daily",
+            "type": "string"
+          },
+          {
+            "name": "window",
+            "type": "string"
+          },
+          {
+            "name": "entries",
+            "type": "integer"
+          },
+          {
+            "name": "liq_2x_pct",
+            "type": "number"
+          },
+          {
+            "name": "liq_3x_pct",
+            "type": "number"
+          },
+          {
+            "name": "liq_5x_pct",
+            "type": "number"
+          },
+          {
+            "name": "liq_10x_pct",
+            "type": "number"
+          },
+          {
+            "name": "liq_20x_pct",
+            "type": "number"
+          },
+          {
+            "name": "liq_50x_pct",
+            "type": "number"
+          },
+          {
+            "name": "worst_7d_dip_pct",
+            "type": "number"
+          },
+          {
+            "name": "max_leverage_no_liquidation",
+            "type": "integer"
+          },
+          {
+            "name": "kraken_fall_to_low_pct",
+            "type": "number"
+          },
+          {
+            "name": "kraken_liq_10x_dec_pct",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bitcoin-crash-december-2026",
+      "path": "data/bitcoin-crash-december-2026.csv",
+      "title": "Bitcoin's December 2026 crash in numbers (long format)",
+      "description": "Tables behind the report https://signalcheckerhq.org/research/bitcoin-crash-december-2026/ in long format: table, key, side, leverage, value, note. Coinbase prices; liquidation with isolated margin and 0.5% maintenance.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "key",
+            "type": "string"
+          },
+          {
+            "name": "side",
+            "type": "string"
+          },
+          {
+            "name": "leverage",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ]
+      }
     }
   ]
 }
