@@ -133,9 +133,11 @@ Past prices, not forecasts. Nothing here is financial advice.
 Made by [SignalCheckerHQ](https://signalcheckerhq.org/data/). The same leverage check for any coin, live:
 [leverage survival check](https://signalcheckerhq.org/leverage-survival-calculator/).
 
-## Notebook
+## Notebooks
 
 [`notebooks/leverage-november-2026.ipynb`](notebooks/leverage-november-2026.ipynb): reads the CSVs and shows the main results with charts (Bitcoin longs October vs November, 20x longs on 12 coins, longs vs shorts, leaderboard luck).
+
+[`notebooks/leverage-december-2026-crash.ipynb`](notebooks/leverage-december-2026-crash.ipynb): the December 2026 crash on 12 coins (fall to the low, longs liquidated within 7 days by leverage vs the 12 months before, the highest leverage with no liquidation, Bitcoin's distance from its record).
 
 ## How to cite
 
