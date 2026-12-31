@@ -12,6 +12,7 @@ with credit.
 |---|---|---|
 | [`data/leverage-survival-by-coin-2026-11.csv`](data/leverage-survival-by-coin-2026-11.csv) | 288 | For 8 coins, how often each leverage from 2x to 100x would have been liquidated by normal price swings |
 | [`data/random-traders-oct-nov-2026.csv`](data/random-traders-oct-nov-2026.csv) | 500 | 500 coin-flip traders over two months: how much of a leaderboard is luck |
+| [`data/leverage-nov-vs-dec-2026.csv`](data/leverage-nov-vs-dec-2026.csv) | 384 | 12 coins, November vs December 2026: share of hourly entries liquidated within 24 hours, 2x–100x, long and short |
 | [`data/leverage-oct-vs-nov-2026.csv`](data/leverage-oct-vs-nov-2026.csv) | 384 | 12 coins, October vs November 2026: share of hourly entries liquidated within 24 hours, 2x–100x, long and short |
 | [`data/altcoins-crash-december-2026.csv`](data/altcoins-crash-december-2026.csv) | 24 | 12 coins in the December 2026 crash: fall, recovery, and 2x–50x longs liquidated within 7 days (the year before vs Dec 1–11) |
 | [`data/bitcoin-crash-december-2026.csv`](data/bitcoin-crash-december-2026.csv) | 650 | Bitcoin's December 2026 crash: drawdowns, two-day falls since 2015 and leverage liquidated (long format) |
@@ -75,6 +76,24 @@ Example: BTC long at 20x was liquidated within 24 hours after 2.4% of October en
 Rebuild: `python3 scripts/nov2026_fetch.py` (downloads Coinbase candles into the current folder), then
 `python3 scripts/nov2026_analyze.py` (writes `results.json`). `scripts/nov2026_verify.py` is an independent numpy re-check
 of the headline numbers.
+
+## 3b. November vs December 2026 (`leverage-nov-vs-dec-2026.csv`)
+
+The data behind the report [December 2026: How Much Leverage Survived the Crypto Crash Month](https://signalcheckerhq.org/research/december-2026-leverage/)
+(also in [Spanish](https://signalcheckerhq.org/es/research/december-2026-leverage/) and [Russian](https://signalcheckerhq.org/ru/research/december-2026-leverage/)).
+Same columns and method as section 3: one entry at the close of every hour, November 1–30 and December 1 until 24 hours before the end of the data
+(each entry has a full day after it), liquidated if the liquidation price (isolated margin, 0.5% maintenance margin) was hit within the next 24 hourly candles,
+windows counted by the clock (Coinbase sent no candle for Dec 19, 17:00 UTC). Fees and funding are not included.
+
+Rebuild with `scripts/month_study_dec2026.py` (the exact script behind the page):
+
+```bash
+python3 scripts/month_study_dec2026.py fetch   2026-12 2027-01-01T00 dec   # Coinbase candles into ./dec
+python3 scripts/month_study_dec2026.py analyze 2026-12 2027-01-01T00 dec
+python3 scripts/month_study_dec2026.py verify  2026-12 2027-01-01T00 dec   # independent numpy recount, must print 0 mismatches
+python3 scripts/month_study_dec2026.py stats   2026-12 2027-01-01T00 dec
+python3 scripts/month_study_dec2026.py robust  2026-12 2027-01-01T00 dec   # 3-day moving-block bootstrap + Bitstamp cross-check
+```
 
 ## 4. Altcoins in the December 2026 crash (`altcoins-crash-december-2026.csv`)
 
