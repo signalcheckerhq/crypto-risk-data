@@ -85,6 +85,8 @@ Same columns and method as section 3: one entry at the close of every hour, Nove
 (each entry has a full day after it), liquidated if the liquidation price (isolated margin, 0.5% maintenance margin) was hit within the next 24 hourly candles,
 windows counted by the clock (Coinbase sent no candle for Dec 19, 17:00 UTC). Fees and funding are not included.
 
+Example: Bitcoin longs at 10x were liquidated within 24 hours after 1.5% of November entries and 7.4% of December entries (53 of 719 hourly entries, all from Dec 2–5).
+
 Rebuild with `scripts/month_study_dec2026.py` (the exact script behind the page):
 
 ```bash
