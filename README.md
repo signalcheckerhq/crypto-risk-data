@@ -162,6 +162,6 @@ Made by [SignalCheckerHQ](https://signalcheckerhq.org/data/). The same leverage 
 
 ## How to cite
 
-SignalCheckerHQ (2026). *Crypto risk data*, version 2026.11 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.24693183
+SignalCheckerHQ (2026). *Crypto risk data*, version 2026.12 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.25855252
 
 To always point to the latest version, use https://doi.org/10.5281/zenodo.24693182.
