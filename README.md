@@ -160,6 +160,8 @@ Made by [SignalCheckerHQ](https://signalcheckerhq.org/data/). The same leverage 
 
 [`notebooks/leverage-december-2026-crash.ipynb`](notebooks/leverage-december-2026-crash.ipynb): the December 2026 crash on 12 coins (fall to the low, longs liquidated within 7 days by leverage vs the 12 months before, the highest leverage with no liquidation, Bitcoin's distance from its record).
 
+[`notebooks/leverage-december-2026-month.ipynb`](notebooks/leverage-december-2026-month.ipynb): November vs December 2026 on 12 coins (Bitcoin longs by leverage, 10x longs by coin, the 12-coin average by leverage, longs vs shorts), from `leverage-nov-vs-dec-2026.csv`.
+
 ## How to cite
 
 SignalCheckerHQ (2026). *Crypto risk data*, version 2026.12 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.25855252
